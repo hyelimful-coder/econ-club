@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "econ-club",
+  "main": "src/index.js",
+  "compatibility_date": "2025-01-01",
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "econ-club-db"
+    }
+  ],
+  "triggers": {
+    // 매시 정각에 지수, 하루 한 번 CPI·고용지표를 자동으로 받아와요 (UTC 기준)
+    "crons": ["0 * * * *"]
+  }
+}
